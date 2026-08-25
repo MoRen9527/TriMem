@@ -1,29 +1,64 @@
 # TriMem Code State
 
+> 最后更新：2026-07-17 | 对应 Phase 1 L0 | 更新人：CTO 小狄
+
 ## Repository Map
 
-- 当前无 schema、无产品代码目录、无 README、无配置基线。
-- 现有文件主要是 `AGENTS.md` 和 registry 元数据。
+| 目录/文件 | 状态 | 说明 |
+|---|---|---|
+| `src/index.ts` | ✅ 已创建 | Express 入口，组装 middleware + routes |
+| `src/config.ts` | ✅ 已创建 | 环境变量加载 |
+| `src/types/index.ts` | ✅ 已创建 | User / UserResponse / WalletBinding |
+| `src/db/knex.ts` | ✅ 已创建 | Knex 实例（SQLite） |
+| `src/db/migrations/` | ✅ 2 个迁移 | 001_create_users + 002_create_wallet_bindings |
+| `src/middleware/auth.ts` | ✅ 已创建 | JWT 验证中间件 |
+| `src/middleware/error-handler.ts` | ✅ 已创建 | 统一错误处理 |
+| `src/modules/auth/` | ✅ 3 文件 | schema + service + routes |
+| `src/modules/wallet/` | ✅ 3 文件 | schema + service + routes |
+| `tests/` | ✅ 3 文件 | auth / wallet / integration |
+| `package.json` | ✅ | 依赖声明 |
+| `tsconfig.json` | ✅ | TypeScript 严格模式 |
+| `knexfile.ts` | ✅ | Knex 配置 |
+| `jest.config.ts` | ✅ | Jest 配置 |
+| `.env` / `.env.example` | ✅ | 本地开发配置 |
+| `data/` | ✅ | SQLite 数据库目录 |
+| `docs/engineering/DESIGN.md` | ✅ | 技术设计真源 |
+| `docs/engineering/STATE.md` | ✅ | 技术状态 |
+| `docs/engineering/ROADMAP.md` | ✅ | 技术路线图 |
 
 ## Current Code Health
 
-- 当前无法评价实现质量，因为尚无实现代码。
+- **测试**：16/16 全量通过（auth 9 + wallet 7 + integration 1）
+- **编译**：TypeScript 无类型错误
+- **迁移**：2 个 migration 已在 development 环境成功执行
+- **API 端点**：
+  - `GET /api/health` — 健康检查
+  - `POST /api/auth/register` — 注册
+  - `POST /api/auth/login` — 登录
+  - `POST /api/auth/forgot-password` — 密码找回（Phase 1 不实际发邮件）
+  - `POST /api/wallet/bind` — 钱包绑定（需 JWT）
+- **已知限制**：SQLite（Phase 1）→ PostgreSQL（Phase 2）；wallet.get 路由未暴露；wallet.verified 未实现链上验证
 
 ## Change Tracking Baseline
 
-- 任何后续新增的 schema、`src/`、配置文件或 README 都应视为初始化事件。
-
-- 涉及具体项目代码仓库时，技术侧文档基线应按 `docs/engineering/DESIGN.md`、技术版 `ROADMAP.md`、技术版 `STATE.md` 以及 `docs/execution/<workstream>/<phase>/PLAN.md`、`SUMMARY.md`、`VERIFICATION.md` 维护；若缺失，应视为待补齐的技术或执行层缺口。
+- 初始化事件：2026-07-17，CTO 小狄完成 Phase 1 L0 工程骨架，从零代码占位到可运行 REST API
+- 后续变更应在 `docs/engineering/STATE.md` 和本文件同步更新
 
 ## Git Health
 
-- 尚未建立分支、热区或实现层变更摘要。
+- 所有新文件尚未提交（untracked）
+- 建议提交：`feat: TriMem Phase 1 L0 init — auth + wallet API, 16 tests passing`
 
 ## Quality Risks
 
-- 最主要风险是把占位模块误写成已有用户系统实现。
-- registry 文档本身不能被误读为 schema 或数据库设计已存在的证明。
+- SQLite 与 PostgreSQL 的 SQL 差异（迁移语法兼容性）
+- jsonwebtoken v10 类型变更（已适配 `as unknown as` 和秒级 expiresIn）
+- Phase 1 无 CI/CD、无 Docker、无 rate limiting
+- wallet 路由仅暴露 POST /bind，GET 路由待补充
 
 ## Sources
 
 - `../../AGENTS.md`
+- `docs/engineering/DESIGN.md`
+- `docs/engineering/STATE.md`
+- ET-20260717-001 工程任务单

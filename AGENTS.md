@@ -7,8 +7,8 @@
 
 ## Current Status
 
-- 当前仓库为空目录，占位中。
-- 在真实 schema、README 或实现出现前，所有细节都应标记为 `待初始化`。
+- Phase 1 L0 已交付（2026-07-17）：auth + wallet REST API，16 tests passing。
+- 见 `docs/engineering/STATE.md`、`docs/registry/code-state.md`。
 
 ## Strategy Delegation
 
