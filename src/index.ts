@@ -25,8 +25,9 @@ app.use(errorHandler);
 
 // 仅在非测试环境启动监听
 if (process.env.NODE_ENV !== "test") {
-  app.listen(config.port, () => {
-    console.log(`[TriMem] Server running on http://localhost:${config.port}`);
+  // 件①g（CTO 卷 §1.4 g）：只绑回环（HOST 缺省 127.0.0.1）
+  app.listen(config.port, config.host, () => {
+    console.log(`[TriMem] Server running on http://${config.host}:${config.port}`);
   });
 }
 

@@ -21,7 +21,7 @@
 | `knexfile.ts` | ✅ | Knex 配置 |
 | `jest.config.ts` | ✅ | Jest 配置 |
 | `.env` / `.env.example` | ✅ | 本地开发配置 |
-| `data/` | ✅ | SQLite 数据库目录 |
+data/ = 开发期本地库目录，不入版本控制、不进 release；生产库在 DB_PATH（J8：/var/lib/tri/trimem/）——CR TriMEM 件① 2026-12-13
 | `docs/engineering/DESIGN.md` | ✅ | 技术设计真源 |
 | `docs/engineering/STATE.md` | ✅ | 技术状态 |
 | `docs/engineering/ROADMAP.md` | ✅ | 技术路线图 |
