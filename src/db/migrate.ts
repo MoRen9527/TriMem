@@ -11,6 +11,10 @@ const db = knexLib({
   useNullAsDefault: true,
   migrations: {
     directory: path.join(__dirname, "migrations"),
+    // 只认编译后 .js（tsc declaration:true 会把 .d.ts 同输出到本目录——
+    // DEFAULT_LOAD_EXTENSIONS 含 .ts，".d.ts" endsWith 命中被拾即炸；node 22
+    // type-stripping 亦会把 .d.ts 的类型 import 当值导入解析。实锚 2026-12-13 首部署。
+    loadExtensions: [".js"],
   },
 });
 
